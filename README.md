@@ -1,7 +1,7 @@
 # santiago_mobprog
 
 Flutter replication of a Facebook newsfeed.
-INF244MWA - Lab Activity 1A: File Structuring | Design Pattern
+INF244MWA - Lab Activity
 
 ## Project structure
 
@@ -10,7 +10,7 @@ surname_mobprog/
 ├── assets/
 │   ├── fonts/
 │   ├── icons/
-│   └── images/          (iron_man.jpg goes here)
+│   └── images/
 ├── lib/
 │   ├── screens/
 │   │   ├── home_screen.dart
