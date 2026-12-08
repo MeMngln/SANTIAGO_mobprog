@@ -80,15 +80,11 @@ class NewsfeedCard extends StatelessWidget {
             ),
             SizedBox(height: 5.h),
             // post content
-            CustomText(
-              text: postContent,
-              fontSize: 12.sp,
-              color: Colors.black,
-            ),
+            CustomText(text: postContent, fontSize: 12.sp, color: Colors.black),
             SizedBox(height: 5.h),
 
             if (hasImage)
-              const PostImage(assetPath: 'assets/images/BerdengIlaw.jpeg'),
+              const PostImage(imagePath: 'assets/images/BerdengIlaw.jpeg'),
 
             if (hasPlaceholder)
               SizedBox(

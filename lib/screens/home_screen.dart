@@ -5,6 +5,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -18,7 +19,11 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   // Enhancement 2: one AppBar title per tab.
-  static const List<String> _titles = [appName, 'Notifications', 'Profile'];
+  static const List<String> _titles = [
+    appName,
+    'Notifications',
+    profileName,
+  ];
 
   @override
   void dispose() {
@@ -37,7 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: CustomText(
           text: _titles[_selectedIndex], // Enhancement 2: dynamic title
           fontSize: ScreenUtil().setSp(isHomeTab ? 25 : 22),
-          color: isHomeTab ? fbPrimary : Colors.black,
+          color: _selectedIndex == 1 ? Colors.black : fbPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
@@ -52,14 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          // Placeholder page for the Profile tab.
-          Center(
-            child: CustomText(
-              text: 'Profile',
-              fontSize: 14,
-              color: Colors.grey,
-            ),
-          ),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

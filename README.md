@@ -80,3 +80,16 @@ following the same screens/widgets design pattern as Lab 1.
 
 **Challenges and how I addressed them.**
 logging into my account instead of remembering my password i use passkey!
+
+---
+
+## Lab Activity 3: discussion
+
+**Integrating widgets into another screen.** The Profile screen is built from widgets the app already had. `NewsfeedCard` was renamed to `PostCard` and reused for the Posts tab. The notification row was renamed to `CustomInfo` and reused for both the notification list and the About tab. `UserAvatar` and `PostImage` now accept either an asset path or a network URL, with a fallback when the value is empty or fails to load. A new `CustomButton` covers the Follow (elevated) and Message (outlined) buttons, and the Photos tab uses `GridView.count`.
+
+**Challenges and how they were addressed.**
+
+- `TabBarView` inside a scrolling column has no height of its own, so it is wrapped in a `SizedBox`.
+- The sample button compared the lowercase text with `==` and discarded the result, so the comparison now uses `toLowerCase()` directly.
+- The notification row added "Post:" before its text, which did not fit the About tab, so the prefix was removed.
+

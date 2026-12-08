@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../widgets/notification.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -27,6 +27,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
     'mentioned you in a comment',
   ];
 
+  // Network image, asset image, and empty (shows the fallback icon).
+  static const List<String> _avatars = [
+    'https://api.dicebear.com/9.x/avataaars/png?seed=Alexander',
+    'assets/images/BerdengIlaw.jpeg',
+    '',
+  ];
+
   @override
   Widget build(BuildContext context) {
     // ListView.separated builds only the rows that are on screen, so 20
@@ -38,10 +45,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         itemCount: _notificationCount,
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
-          return NotificationWidget(
+          return CustomInfo(
             name: _names[index % _names.length],
             post: 'Post #${index + 1}',
             description: _descriptions[index % _descriptions.length],
+            avatarImage: _avatars[index % _avatars.length],
           );
         },
       ),
