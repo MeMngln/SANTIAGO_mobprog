@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../screens/detail_screen.dart';
 import 'action_button.dart';
 import 'comment_box.dart';
 import 'comment_button.dart';
@@ -37,7 +38,23 @@ class PostCard extends StatelessWidget {
 
     return Card(
       margin: EdgeInsets.all(screenUtilSp),
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        // Enhancement 1: tapping the card opens the post.
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => DetailScreen(
+              userName: userName,
+              postContent: postContent,
+              date: date,
+              numOfLikes: numOfLikes ?? 0,
+              imageUrl: imagePath ?? '',
+              profileImageUrl: avatarImage,
+            ),
+          ),
+        ),
+        child: Padding(
         padding: EdgeInsets.all(screenUtilSp),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,6 +137,7 @@ class PostCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

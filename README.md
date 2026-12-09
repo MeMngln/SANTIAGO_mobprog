@@ -93,3 +93,7 @@ logging into my account instead of remembering my password i use passkey!
 - The sample button compared the lowercase text with `==` and discarded the result, so the comparison now uses `toLowerCase()` directly.
 - The notification row added "Post:" before its text, which did not fit the About tab, so the prefix was removed.
 
+## Lab Activity 4:
+
+---
+
