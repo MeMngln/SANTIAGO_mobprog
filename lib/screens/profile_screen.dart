@@ -161,18 +161,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         children: [
           CustomInfo(
+            atProfiles: true,
             name: 'Education',
             post: 'BSIT-MWA',
             description: 'Studies at NATIONAL UNIVERSITY-MANILA',
             avatarImage: profileAvatar,
           ),
           CustomInfo(
+            atProfiles: true,
             name: 'Lives in',
             post: 'Pasig City',
             description: 'From Pasig City, Philippines',
             avatarImage: profileAvatar,
           ),
           CustomInfo(
+            atProfiles: true,
             name: 'Hobbies',
             post: 'Gaming, and Reading',
             description: 'I enjoy spending time with friends and family while exploring new places.',

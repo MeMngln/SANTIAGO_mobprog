@@ -38,9 +38,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
   Widget build(BuildContext context) {
     // ListView.separated builds only the rows that are on screen, so 20
     // notifications (or 2000) scroll smoothly.
-    return Container(
+    return Material(
       color: Colors.white,
-      width: double.infinity,
       child: ListView.separated(
         itemCount: _notificationCount,
         separatorBuilder: (context, index) => const Divider(height: 1),
@@ -50,6 +49,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
             post: 'Post #${index + 1}',
             description: _descriptions[index % _descriptions.length],
             avatarImage: _avatars[index % _avatars.length],
+            date: 'December ${index % 8 + 1}',
+            numOfLikes: (index + 1) * 12,
+            imageUrl: index.isEven
+                ? 'https://picsum.photos/seed/notif$index/600/400'
+                : '',
           );
         },
       ),

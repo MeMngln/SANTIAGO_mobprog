@@ -1,7 +1,7 @@
 # santiago_mobprog
 
 Flutter replication of a Facebook newsfeed.
-INF244MWA - Lab Activity 1A: File Structuring | Design Pattern
+INF244MWA - Lab Activity
 
 ## Project structure
 
@@ -10,7 +10,7 @@ surname_mobprog/
 ├── assets/
 │   ├── fonts/
 │   ├── icons/
-│   └── images/          (iron_man.jpg goes here)
+│   └── images/
 ├── lib/
 │   ├── screens/
 │   │   ├── home_screen.dart
@@ -92,4 +92,8 @@ logging into my account instead of remembering my password i use passkey!
 - `TabBarView` inside a scrolling column has no height of its own, so it is wrapped in a `SizedBox`.
 - The sample button compared the lowercase text with `==` and discarded the result, so the comparison now uses `toLowerCase()` directly.
 - The notification row added "Post:" before its text, which did not fit the About tab, so the prefix was removed.
+
+## Lab Activity 4:
+
+---
 
